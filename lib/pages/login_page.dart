@@ -1,3 +1,4 @@
+import 'package:chat_app/components/my_textfield.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatelessWidget {
@@ -29,11 +30,15 @@ class LoginPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 25,),
+            const SizedBox(height: 25),
 
             // TODO email textfield
+            MyTextField(hintText: 'Email', obscureText: false),
+
+            const SizedBox(height: 10),
 
             // TODO pw textfield
+            MyTextField(hintText: 'Password', obscureText: true),
 
             // TODO login button
 
