@@ -16,4 +16,22 @@ class AuthService {
       throw Exception(e.code);
     }
   }
+
+  // TODO sign up
+  Future<UserCredential> signUoWithEmailPassword(String email, password) async {
+    try {
+      UserCredential userCredential = await _auth
+          .createUserWithEmailAndPassword(email: email, password: password);
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      throw Exception(e.code);
+    }
+  }
+
+  // TODO sing out
+  Future<void> signOut() async {
+    return await _auth.signOut();
+  }
+
+  // TODO errors
 }
