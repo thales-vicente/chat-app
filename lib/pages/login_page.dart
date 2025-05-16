@@ -2,7 +2,10 @@ import 'package:chat_app/components/my_textfield.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _pwController = TextEditingController();
+
+  LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +36,25 @@ class LoginPage extends StatelessWidget {
             const SizedBox(height: 25),
 
             // TODO email textfield
-            MyTextField(hintText: 'Email', obscureText: false),
+            MyTextField(
+              hintText: 'Email',
+              obscureText: false,
+              controller: _emailController,
+            ),
 
             const SizedBox(height: 10),
 
             // TODO pw textfield
-            MyTextField(hintText: 'Password', obscureText: true),
+            MyTextField(
+              hintText: 'Password',
+              obscureText: true,
+              controller: _pwController,
+            ),
+
+            const SizedBox(height: 25,),
 
             // TODO login button
+
 
             // TODO register now
           ],
