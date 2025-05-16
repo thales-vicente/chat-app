@@ -6,6 +6,7 @@ class RegisterPage extends StatelessWidget {
   // TODO email and pw text controllers
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _pwController = TextEditingController();
+  final TextEditingController _confirmPwController = TextEditingController();
 
   RegisterPage({super.key});
 
@@ -32,7 +33,7 @@ class RegisterPage extends StatelessWidget {
 
             // TODO welcome back message
             Text(
-              "Welcome back, you've been missed!",
+              "Let's create an account for you",
               style: TextStyle(
                 color: Theme.of(context).colorScheme.primary,
                 fontSize: 16,
@@ -57,6 +58,15 @@ class RegisterPage extends StatelessWidget {
               controller: _pwController,
             ),
 
+            const SizedBox(height: 10),
+
+            // TODO confirm pw textfield
+            MyTextField(
+              hintText: 'Confirm password',
+              obscureText: true,
+              controller: _confirmPwController,
+            ),
+
             const SizedBox(height: 25),
 
             // TODO login button
@@ -69,13 +79,13 @@ class RegisterPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "Not a member? ",
+                  "Already have an account? ",
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
                 Text(
-                  "Register now",
+                  "Login now",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.primary,
