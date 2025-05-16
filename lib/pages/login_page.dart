@@ -1,3 +1,4 @@
+import 'package:chat_app/auth/auth_service.dart';
 import 'package:chat_app/components/my_button.dart';
 import 'package:chat_app/components/my_textfield.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,25 @@ class LoginPage extends StatelessWidget {
   LoginPage({super.key, this.onTap});
 
   // TODO login method
-  void login() {}
+  void login(BuildContext context) async {
+    // TODO auth service
+    final authService = AuthService();
+
+    // TODO try login
+    try {
+      await authService.signInWithEmailPassword(
+        _emailController.text,
+        _pwController.text,
+      );
+    }
+    // TODO catch any errors
+    catch (e) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(title: Text(e.toString())),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +81,7 @@ class LoginPage extends StatelessWidget {
             const SizedBox(height: 25),
 
             // TODO login button
-            MyButton(text: "Login", onTap: login),
+            MyButton(text: "Login", onTap: () => login(context)),
 
             const SizedBox(height: 25),
 
