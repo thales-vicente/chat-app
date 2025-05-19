@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../auth/auth_service.dart';
 import '../components/my_button.dart';
 import '../components/my_textfield.dart';
+import '../services/auth/auth_service.dart';
 
 class RegisterPage extends StatelessWidget {
   // TODO email and pw text controllers
