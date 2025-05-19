@@ -15,7 +15,7 @@ class AuthGate extends StatelessWidget {
 
           // TODO user is logged in
           if(snapshot.hasData){
-            return const HomePage();
+            return  HomePage();
           }
 
           // TODO user is NOT logged in

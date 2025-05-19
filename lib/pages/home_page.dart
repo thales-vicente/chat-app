@@ -3,6 +3,8 @@ import 'package:chat_app/services/auth/auth_service.dart';
 import 'package:chat_app/services/chat/chat_services.dart';
 import 'package:flutter/material.dart';
 
+import '../components/user_title.dart';
+
 class HomePage extends StatelessWidget {
    HomePage({super.key});
 
